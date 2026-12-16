@@ -85,7 +85,7 @@ the existing `tally()` / `total_votes()` are not touched.
 
 - [x] /sdlc:spec: approved 2026-12-16 after 6 questions
 - [x] /sdlc:plan: 4 tasks
-- [x] /sdlc:build: tasks 1-3 done
+- [x] /sdlc:build: tasks 1-4 done
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
@@ -98,3 +98,6 @@ the existing `tally()` / `total_votes()` are not touched.
 - 2026-12-16 20:08 · task 2 GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 26 passed, All checks passed!
 - 2026-12-16 20:10 · task 3 RED · `uv run python -m pytest -q` → 2 failed (results in creation order, expected), 26 passed
 - 2026-12-16 20:10 · task 3 GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 28 passed, All checks passed!
+- 2026-12-16 20:11 · task 4 RED · `uv run python -m pytest -q` → 1 failed (no `st.text` result lines rendered, expected), 27 passed
+- 2026-12-16 20:11 · task 4 GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 28 passed, All checks passed!
+- 2026-12-16 20:12 · task 4 manual · running app at localhost:8501 with Pizza 1, Sushi 0, Salad 3 → `Salad: 3 votes · 75% 🏆`, `Pizza: 1 votes · 25%`, `Sushi: 0 votes · 0%` above the bar chart, `4 votes so far` caption present

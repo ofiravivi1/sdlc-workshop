@@ -33,6 +33,13 @@ def test_create_a_poll_then_vote():
 
     assert store.load()["votes"] == {"Pizza": 0, "Sushi": 1}
     assert "1 votes so far" in app.caption[0].value
+    assert [line.value for line in app.text] == ["Sushi: 1 votes · 100% 🏆", "Pizza: 0 votes · 0%"]
+
+    kinds = [element.type for element in app.main]
+    assert len(app.get("arrow_vega_lite_chart") + app.get("vega_lite_chart")) == 1, kinds
+    last_line = max(i for i, kind in enumerate(kinds) if kind == "text")
+    chart = next(i for i, kind in enumerate(kinds) if "vega_lite_chart" in kind)
+    assert last_line < chart
 
 
 def test_invalid_poll_shows_an_error():
