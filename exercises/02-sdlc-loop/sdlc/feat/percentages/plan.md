@@ -84,6 +84,13 @@ the existing `tally()` / `total_votes()` are not touched.
 - Test that proves it (`tests/test_app.py`): no `st.text` lines; the chart has a trophy text layer.
 - Files: `app.py`, `tests/test_app.py`
 
+### Task 7: Sort the bars by votes
+
+- Acceptance criteria: spec #7, #10 (bars in results order, at the user's request).
+- Test that proves it (`tests/test_app.py`): with Sushi leading, the chart's x sort is
+  `["Sushi", "Pizza"]` (alphabetical would put Pizza first).
+- Files: `app.py`, `tests/test_app.py`
+
 ## Risks
 
 - **Banker's rounding sneaks in** (`round(12.5) == 12`). Caught by

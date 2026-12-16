@@ -19,7 +19,7 @@ In scope:
   the chart is wired to the results.
 
 Out of scope:
-- Any change to the bar chart beyond criteria 10 and 11 (no winner colour, no reordering).
+- Any change to the bar chart beyond criteria 10 and 11 (e.g. no winner colour).
 - Any change to `poll/store.py`, the saved JSON format, voting, creating or resetting a poll.
 - Any change to the `N votes so far` caption.
 - Making shares add up to exactly 100% (see rounding decision).
@@ -41,8 +41,8 @@ Out of scope:
 8. Computing results does not change the poll passed in.
 9. In the app there is no text list of results: percentages and 🏆 appear on the bar chart
    only. The `N votes so far` caption is still shown.
-10. The bar chart shows each option's percentage (from criterion 1) above its bar, and the
-    option names under the bars are horizontal.
+10. The bar chart lists the bars left to right in the order of criterion 7, shows each
+    option's percentage (from criterion 1) above its bar, and the option names under the bars are horizontal.
 11. 🏆 is shown above the percentage of every leader (criteria 5 and 6), and on no other bar.
 
 ## Edge cases and decisions
