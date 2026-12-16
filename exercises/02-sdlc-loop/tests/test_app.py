@@ -90,7 +90,9 @@ def test_chart_receives_labels_and_trophies(votes, rows):
     assert data[["Option", "Votes", "Label", "Trophy"]].values.tolist() == rows
 
 
-@pytest.mark.parametrize("theme, color", [("light", "#0054a3"), ("dark", "#83c9ff")])
+@pytest.mark.parametrize(
+    "theme, color", [("light", "#0054a3"), ("dark", "#83c9ff"), (None, "#1c83e1")]
+)
 def test_percentage_labels_are_readable_in_both_themes(monkeypatch, theme, color):
     monkeypatch.setattr(ContextProxy, "theme", property(lambda _: SimpleNamespace(type=theme)))
     store.save({"question": "Q?", "options": ["A", "B"], "votes": {"A": 1, "B": 3}})
