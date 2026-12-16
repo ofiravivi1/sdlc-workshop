@@ -117,7 +117,7 @@ feature running; Task 6 replaced the text list from Task 4 with labels on the ch
 - [x] /sdlc:build: tasks 1-8 done
 - [x] /sdlc:test: 12 criteria, 4 gaps closed, 1 regression fixed (bar tooltip)
 - [x] /sdlc:review: 4 findings: 3 fixed, 1 won't fix
-- [ ] /sdlc:code-simplify
+- [x] /sdlc:code-simplify: chart extracted into show_results_chart(), duplicate text layers merged
 
 ## Test evidence
 
@@ -144,3 +144,4 @@ feature running; Task 6 replaced the text list from Task 4 with labels on the ch
 - 2026-12-16 20:26 · /sdlc:test RED · `uv run python -m pytest -q` → 1 failed (bar tooltip lost when the chart was replaced, expected), 32 passed
 - 2026-12-16 20:27 · /sdlc:test GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 33 passed, All checks passed!
 - 2026-12-16 · /sdlc:review fixes · `uv run python -m pytest -q && uv run python -m ruff check .` → 37 passed, All checks passed!; checked in the browser in light and dark, with 8 long option names
+- 2026-12-16 20:34 · /sdlc:code-simplify · `uv run python -m pytest -q && uv run python -m ruff check .` → 37 passed, All checks passed! (no test changed)
