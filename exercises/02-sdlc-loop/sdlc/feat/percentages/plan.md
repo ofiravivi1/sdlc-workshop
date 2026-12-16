@@ -145,3 +145,4 @@ feature running; Task 6 replaced the text list from Task 4 with labels on the ch
 - 2026-12-16 20:27 · /sdlc:test GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 33 passed, All checks passed!
 - 2026-12-16 · /sdlc:review fixes · `uv run python -m pytest -q && uv run python -m ruff check .` → 37 passed, All checks passed!; checked in the browser in light and dark, with 8 long option names
 - 2026-12-16 20:34 · /sdlc:code-simplify · `uv run python -m pytest -q && uv run python -m ruff check .` → 37 passed, All checks passed! (no test changed)
+- 2026-12-16 20:35 · /sdlc:pr G4 · `uv run python -m pytest -q && uv run python -m ruff check .` → 37 passed, All checks passed!
