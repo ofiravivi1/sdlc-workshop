@@ -34,23 +34,19 @@ with st.form("vote"):
         store.save(vote(poll, choice))
         st.rerun()
 
-poll_results = results(poll)
-
-for result in poll_results:
-    # Unicode isolate, so a Hebrew or Arabic option name doesn't reorder the rest of the line.
-    name = f"\u2068{result['option']}\u2069"
-    trophy = " 🏆" if result["leader"] else ""
-    st.text(f"{name}: {result['votes']} votes · {result['percent']}%{trophy}")
-
 chart_data = pd.DataFrame(
-    [(r["option"], r["votes"], f"{r['percent']}%") for r in poll_results],
-    columns=["Option", "Votes", "Label"],
+    [
+        (r["option"], r["votes"], f"{r['percent']}%", "🏆" if r["leader"] else "")
+        for r in results(poll)
+    ],
+    columns=["Option", "Votes", "Label", "Trophy"],
 )
 x = {"field": "Option", "type": "nominal", "sort": "ascending", "title": None}
 y = {"field": "Votes", "type": "quantitative", "title": None, "axis": {"tickMinStep": 1}}
 st.vega_lite_chart(
     chart_data,
     {
+        "padding": {"top": 40},
         "layer": [
             {"mark": {"type": "bar"}, "encoding": {"x": {**x, "axis": {"labelAngle": 0}}, "y": y}},
             {
@@ -62,6 +58,10 @@ st.vega_lite_chart(
                     "color": "#3d9df3",
                 },
                 "encoding": {"x": x, "y": y, "text": {"field": "Label"}},
+            },
+            {
+                "mark": {"type": "text", "baseline": "bottom", "dy": -24, "fontSize": 20},
+                "encoding": {"x": x, "y": y, "text": {"field": "Trophy"}},
             },
         ],
     },
