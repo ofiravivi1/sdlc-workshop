@@ -3,9 +3,11 @@ that the UI is wired to it."""
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pyarrow as pa
 import pytest
+from streamlit.runtime.context import ContextProxy
 from streamlit.testing.v1 import AppTest
 
 from poll import store
@@ -86,6 +88,16 @@ def test_chart_receives_labels_and_trophies(votes, rows):
     raw = proto.datasets[0].data.data if proto.datasets else proto.data.data
     data = pa.ipc.open_stream(raw).read_pandas()
     assert data[["Option", "Votes", "Label", "Trophy"]].values.tolist() == rows
+
+
+@pytest.mark.parametrize("theme, color", [("light", "#0054a3"), ("dark", "#83c9ff")])
+def test_percentage_labels_are_readable_in_both_themes(monkeypatch, theme, color):
+    monkeypatch.setattr(ContextProxy, "theme", property(lambda _: SimpleNamespace(type=theme)))
+    store.save({"question": "Q?", "options": ["A", "B"], "votes": {"A": 1, "B": 3}})
+
+    spec = json.loads(chart_of(run_app()).spec)
+
+    assert spec["layer"][1]["mark"]["color"] == color
 
 
 def test_hovering_a_bar_shows_the_option_and_its_votes():

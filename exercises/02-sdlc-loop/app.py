@@ -36,6 +36,9 @@ with st.form("vote"):
         st.rerun()
 
 poll_results = results(poll)
+# Vega draws text marks in black by default, and no single blue is readable on both themes.
+theme = getattr(st.context, "theme", None)
+label_color = "#0054a3" if getattr(theme, "type", None) == "light" else "#83c9ff"
 chart_data = pd.DataFrame(
     [
         (r["option"], r["votes"], f"{r['percent']}%", "🏆" if r["leader"] else "")
@@ -67,7 +70,7 @@ st.vega_lite_chart(
                     "baseline": "bottom",
                     "dy": -4,
                     "fontSize": 14,
-                    "color": "#3d9df3",
+                    "color": label_color,
                 },
                 "encoding": {"x": x, "y": y, "text": {"field": "Label"}},
             },
