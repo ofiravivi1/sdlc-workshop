@@ -34,14 +34,20 @@ with st.form("vote"):
         store.save(vote(poll, choice))
         st.rerun()
 
+poll_results = results(poll)
 chart_data = pd.DataFrame(
     [
         (r["option"], r["votes"], f"{r['percent']}%", "🏆" if r["leader"] else "")
-        for r in results(poll)
+        for r in poll_results
     ],
     columns=["Option", "Votes", "Label", "Trophy"],
 )
-x = {"field": "Option", "type": "nominal", "sort": "ascending", "title": None}
+x = {
+    "field": "Option",
+    "type": "nominal",
+    "sort": [r["option"] for r in poll_results],
+    "title": None,
+}
 y = {"field": "Votes", "type": "quantitative", "title": None, "axis": {"tickMinStep": 1}}
 st.vega_lite_chart(
     chart_data,

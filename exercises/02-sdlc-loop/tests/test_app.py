@@ -41,6 +41,7 @@ def test_create_a_poll_then_vote():
     spec = json.loads(charts[0].proto.spec)
     assert [layer["mark"]["type"] for layer in spec["layer"]] == ["bar", "text", "text"]
     assert spec["layer"][0]["encoding"]["x"]["axis"]["labelAngle"] == 0
+    assert [layer["encoding"]["x"]["sort"] for layer in spec["layer"]] == [["Sushi", "Pizza"]] * 3
     assert spec["layer"][1]["encoding"]["text"]["field"] == "Label"
     assert spec["layer"][2]["encoding"]["text"]["field"] == "Trophy"
 
