@@ -4,4 +4,4 @@
 - [x] Task 2: Mark the leaders
 - [x] Task 3: Order by votes
 - [x] Task 4: Show the results list in the app
-- [ ] Task 5: Percentages on the chart, horizontal names, Hebrew-safe lines
+- [x] Task 5: Percentages on the chart, horizontal names, Hebrew-safe lines
