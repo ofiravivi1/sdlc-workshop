@@ -113,7 +113,7 @@ the existing `tally()` / `total_votes()` are not touched.
 - [x] /sdlc:spec: approved 2026-12-16 after 6 questions
 - [x] /sdlc:plan: 4 tasks
 - [x] /sdlc:build: tasks 1-8 done
-- [ ] /sdlc:test
+- [x] /sdlc:test: 12 criteria, 4 gaps closed, 1 regression fixed (bar tooltip)
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
 
@@ -139,3 +139,5 @@ the existing `tally()` / `total_votes()` are not touched.
 - 2026-12-16 20:22 · task 8 RED · `uv run python -m pytest -q` → 1 failed (no centering style, expected), 28 passed
 - 2026-12-16 20:22 · task 8 GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 29 passed, All checks passed!
 - 2026-12-16 20:22 · tasks 7-8 manual · running app at localhost:8501 → title and question centered; bars sorted 43%, 29%, 14%, 14% with 🏆 on the first
+- 2026-12-16 20:26 · /sdlc:test RED · `uv run python -m pytest -q` → 1 failed (bar tooltip lost when the chart was replaced, expected), 32 passed
+- 2026-12-16 20:27 · /sdlc:test GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 33 passed, All checks passed!

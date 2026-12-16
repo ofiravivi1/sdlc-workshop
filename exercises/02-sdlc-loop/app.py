@@ -55,7 +55,12 @@ st.vega_lite_chart(
     {
         "padding": {"top": 40},
         "layer": [
-            {"mark": {"type": "bar"}, "encoding": {"x": {**x, "axis": {"labelAngle": 0}}, "y": y}},
+            {"mark": {"type": "bar"}, "encoding": {
+                    "x": {**x, "axis": {"labelAngle": 0}},
+                    "y": y,
+                    "tooltip": [{"field": "Option"}, {"field": "Votes"}],
+                },
+            },
             {
                 "mark": {
                     "type": "text",

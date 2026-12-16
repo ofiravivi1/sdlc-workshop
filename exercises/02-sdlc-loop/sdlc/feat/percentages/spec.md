@@ -5,8 +5,8 @@ Status: Approved (2026-12-16)
 ## Objective
 
 Voters and anyone watching the poll can see each option's share of the vote as a whole
-percentage (like `42%`) and which option is leading, marked with 🏆, without working it
-out from the bar chart.
+percentage (like `42%`) above its bar in the chart, and which option is leading, marked
+with 🏆, without working either out from the bar heights.
 
 ## Scope
 
@@ -15,6 +15,7 @@ In scope:
   count, its percentage, and whether it is a leader, sorted for display.
 - Each option's percentage above its bar in the chart, with 🏆 above the percentage of
   every leader.
+- Centering the page title and the poll question.
 - Tests in `tests/test_core.py` for the logic, and a smoke test in `tests/test_app.py` that
   the chart is wired to the results.
 
@@ -57,8 +58,8 @@ Out of scope:
 | Shares sum to 99% or 101% | Leave it | User explicitly accepted 33/33/33 = 99% |
 | Zero votes | All 0%, no 🏆 | No leader exists yet; avoid dividing by zero |
 | Tie for first | 🏆 on every tied leader | Picking one arbitrarily would suggest a winner that isn't one |
-| Result order | By votes, highest first | User chose leader-on-top over fixed creation order |
-| Equal counts in the order | Creation order breaks the tie | Keeps the list stable and predictable |
+| Result order | By votes, highest first | User chose leader first (leftmost bar) over fixed creation order |
+| Equal counts in the order | Creation order breaks the tie | Keeps the bar order stable and predictable |
 | Bar chart | Horizontal names, percentage above each bar, 🏆 above the leaders; no text list | Amended 2026-12-16: after seeing it running, user asked to remove the list and show everything on the chart |
 
 ## Open questions
