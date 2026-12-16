@@ -85,7 +85,7 @@ the existing `tally()` / `total_votes()` are not touched.
 
 - [x] /sdlc:spec: approved 2026-12-16 after 6 questions
 - [x] /sdlc:plan: 4 tasks
-- [x] /sdlc:build: task 1 done
+- [x] /sdlc:build: tasks 1-2 done
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
@@ -94,3 +94,5 @@ the existing `tally()` / `total_votes()` are not touched.
 
 - 2026-12-16 19:59 · task 1 RED · `uv run --no-sync python -m pytest -q` → collection error: `ImportError: cannot import name 'results' from 'poll.core'` (expected)
 - 2026-12-16 20:02 · task 1 GREEN · `uv run --no-sync python -m pytest -q && uv run --no-sync python -m ruff check .` → 23 passed, All checks passed! (note: `--no-sync` because uv's managed Python 3.12 is broken on this machine; runs in the existing `.venv` on Python 3.13.9)
+- 2026-12-16 20:08 · task 2 RED · `uv run python -m pytest -q` → 3 failed (`KeyError: 'leader'`, expected), 23 passed
+- 2026-12-16 20:08 · task 2 GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 26 passed, All checks passed!

@@ -117,3 +117,19 @@ def test_results_leaves_the_poll_unchanged():
     results(poll)
 
     assert poll == before
+
+
+def leaders(poll):
+    return {result["option"] for result in results(poll) if result["leader"]}
+
+
+def test_results_have_no_leader_with_zero_votes():
+    assert leaders(make_poll()) == set()
+
+
+def test_results_mark_the_single_leader():
+    assert leaders(poll_with_votes([1, 3, 2])) == {"B"}
+
+
+def test_results_mark_every_option_tied_for_the_lead():
+    assert leaders(poll_with_votes([2, 1, 2])) == {"A", "C"}
