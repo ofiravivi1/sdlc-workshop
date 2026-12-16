@@ -7,6 +7,7 @@ from poll import store
 from poll.core import create_poll, results, total_votes, vote
 
 st.set_page_config(page_title="Live Poll", page_icon="🗳️")
+st.markdown("<style>h1, h3 { text-align: center !important; }</style>", unsafe_allow_html=True)
 st.title("🗳️ Live Poll")
 
 poll = store.load()

@@ -46,6 +46,12 @@ def test_create_a_poll_then_vote():
     assert spec["layer"][2]["encoding"]["text"]["field"] == "Trophy"
 
 
+def test_title_and_question_are_centered():
+    app = run_app()
+
+    assert any("h1, h3 { text-align: center" in element.value for element in app.markdown)
+
+
 def test_invalid_poll_shows_an_error():
     app = run_app()
     app.text_input[0].input("Lunch?")

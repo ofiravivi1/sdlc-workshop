@@ -112,7 +112,7 @@ the existing `tally()` / `total_votes()` are not touched.
 
 - [x] /sdlc:spec: approved 2026-12-16 after 6 questions
 - [x] /sdlc:plan: 4 tasks
-- [x] /sdlc:build: tasks 1-7 done
+- [x] /sdlc:build: tasks 1-8 done
 - [ ] /sdlc:test
 - [ ] /sdlc:review
 - [ ] /sdlc:code-simplify
@@ -136,3 +136,6 @@ the existing `tally()` / `total_votes()` are not touched.
 - 2026-12-16 20:21 · task 6 manual · running app at localhost:8501 → no text list; 🏆 above the leader's 43% label only; `7 votes so far` caption present
 - 2026-12-16 20:21 · task 7 RED · `uv run python -m pytest -q` → 1 failed (x sort was `ascending`, expected), 27 passed
 - 2026-12-16 20:21 · task 7 GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 28 passed, All checks passed!
+- 2026-12-16 20:22 · task 8 RED · `uv run python -m pytest -q` → 1 failed (no centering style, expected), 28 passed
+- 2026-12-16 20:22 · task 8 GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 29 passed, All checks passed!
+- 2026-12-16 20:22 · tasks 7-8 manual · running app at localhost:8501 → title and question centered; bars sorted 43%, 29%, 14%, 14% with 🏆 on the first
