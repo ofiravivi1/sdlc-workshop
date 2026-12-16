@@ -24,11 +24,13 @@ def results(poll: Poll) -> list[OptionResult]: ...
 - Order: `sorted(..., key=lambda r: -r["votes"])` on the creation-order list. Python's sort
   is stable, so equal counts keep creation order.
 
-`app.py` stays thin: it calls `results(poll)` and renders one `st.text` line per result,
-`f"{r['option']}: {r['votes']} votes · {r['percent']}%"` plus `" 🏆"` for leaders, placed
-between the vote form and the existing bar chart. `st.text` (not `st.markdown`) so option
-names containing `*`, `_` or `#` are shown as typed. The bar chart, caption, `store.py` and
-the existing `tally()` / `total_votes()` are not touched.
+`app.py` stays thin: it calls `results(poll)` and passes the result to one layered
+`st.vega_lite_chart`: bars in results order with a tooltip (option and votes), the percentage
+above each bar, and 🏆 above the percentage of every leader. There is no separate text list.
+`store.py` is not touched.
+
+Tasks 1-4 are the original plan. Tasks 5-8 were added at the user's request after seeing the
+feature running; Task 6 replaced the text list from Task 4 with labels on the chart.
 
 ## Tasks
 
@@ -111,10 +113,10 @@ the existing `tally()` / `total_votes()` are not touched.
 ## SDLC command coverage
 
 - [x] /sdlc:spec: approved 2026-12-16 after 6 questions
-- [x] /sdlc:plan: 4 tasks
+- [x] /sdlc:plan: 4 tasks, grown to 8 at the user's request
 - [x] /sdlc:build: tasks 1-8 done
 - [x] /sdlc:test: 12 criteria, 4 gaps closed, 1 regression fixed (bar tooltip)
-- [ ] /sdlc:review
+- [x] /sdlc:review: 4 findings: 3 fixed, 1 won't fix
 - [ ] /sdlc:code-simplify
 
 ## Test evidence
@@ -141,3 +143,4 @@ the existing `tally()` / `total_votes()` are not touched.
 - 2026-12-16 20:22 · tasks 7-8 manual · running app at localhost:8501 → title and question centered; bars sorted 43%, 29%, 14%, 14% with 🏆 on the first
 - 2026-12-16 20:26 · /sdlc:test RED · `uv run python -m pytest -q` → 1 failed (bar tooltip lost when the chart was replaced, expected), 32 passed
 - 2026-12-16 20:27 · /sdlc:test GREEN · `uv run python -m pytest -q && uv run python -m ruff check .` → 33 passed, All checks passed!
+- 2026-12-16 · /sdlc:review fixes · `uv run python -m pytest -q && uv run python -m ruff check .` → 37 passed, All checks passed!; checked in the browser in light and dark, with 8 long option names
