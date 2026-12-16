@@ -100,6 +100,15 @@ def test_percentage_labels_are_readable_in_both_themes(monkeypatch, theme, color
     assert spec["layer"][1]["mark"]["color"] == color
 
 
+def test_long_option_names_are_cut_to_the_width_of_their_bar():
+    store.save({"question": "Q?", "options": ["A", "B"], "votes": {"A": 1, "B": 3}})
+
+    spec = json.loads(chart_of(run_app()).spec)
+
+    axis = spec["layer"][0]["encoding"]["x"]["axis"]
+    assert axis["labelLimit"] == {"expr": "bandwidth('x')"}
+
+
 def test_hovering_a_bar_shows_the_option_and_its_votes():
     store.save({"question": "Q?", "options": ["A", "B"], "votes": {"A": 1, "B": 3}})
 

@@ -59,7 +59,7 @@ st.vega_lite_chart(
         "padding": {"top": 40},
         "layer": [
             {"mark": {"type": "bar"}, "encoding": {
-                    "x": {**x, "axis": {"labelAngle": 0}},
+                    "x": {**x, "axis": {"labelAngle": 0, "labelLimit": {"expr": "bandwidth('x')"}}},
                     "y": y,
                     "tooltip": [{"field": "Option"}, {"field": "Votes"}],
                 },
