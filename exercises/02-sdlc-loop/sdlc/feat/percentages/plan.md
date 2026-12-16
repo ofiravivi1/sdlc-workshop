@@ -77,6 +77,13 @@ the existing `tally()` / `total_votes()` are not touched.
   `labelAngle: 0`; a result line wraps the option name in U+2068/U+2069.
 - Files: `app.py`, `tests/test_app.py`
 
+### Task 6: Trophy on the chart, remove the text list
+
+- Acceptance criteria: spec #9, #11 (amended at the user's request; supersedes the list from Task 4
+  and the Hebrew-safe lines from Task 5).
+- Test that proves it (`tests/test_app.py`): no `st.text` lines; the chart has a trophy text layer.
+- Files: `app.py`, `tests/test_app.py`
+
 ## Risks
 
 - **Banker's rounding sneaks in** (`round(12.5) == 12`). Caught by

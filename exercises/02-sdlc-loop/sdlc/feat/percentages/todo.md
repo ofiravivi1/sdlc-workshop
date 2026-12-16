@@ -5,3 +5,4 @@
 - [x] Task 3: Order by votes
 - [x] Task 4: Show the results list in the app
 - [x] Task 5: Percentages on the chart, horizontal names, Hebrew-safe lines
+- [ ] Task 6: Trophy on the chart, remove the text list
