@@ -70,6 +70,13 @@ the existing `tally()` / `total_votes()` are not touched.
   `"Pizza: 0 votes · 0%"`, and that the caption is still there.
 - Files: `app.py`, `tests/test_app.py`
 
+### Task 5: Percentages on the chart, horizontal names, Hebrew-safe lines
+
+- Acceptance criteria: spec #10, #11 (added after the first four tasks, at the user's request).
+- Test that proves it (`tests/test_app.py`): the chart spec has a text layer and
+  `labelAngle: 0`; a result line wraps the option name in U+2068/U+2069.
+- Files: `app.py`, `tests/test_app.py`
+
 ## Risks
 
 - **Banker's rounding sneaks in** (`round(12.5) == 12`). Caught by
