@@ -45,6 +45,9 @@ Out of scope:
     option's percentage (from criterion 1) above its bar, and the option names under the bars are horizontal.
 11. 🏆 is shown above the percentage of every leader (criteria 5 and 6), and on no other bar.
 
+12. The `🗳️ Live Poll` title and the poll question are centered on the page (added
+    2026-12-16 at the user's request).
+
 ## Edge cases and decisions
 
 | Case | Decision | Why |

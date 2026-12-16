@@ -91,6 +91,12 @@ the existing `tally()` / `total_votes()` are not touched.
   `["Sushi", "Pizza"]` (alphabetical would put Pizza first).
 - Files: `app.py`, `tests/test_app.py`
 
+### Task 8: Center the title and the question
+
+- Acceptance criteria: spec #12.
+- Test that proves it (`tests/test_app.py`): the app renders the centering style.
+- Files: `app.py`, `tests/test_app.py`
+
 ## Risks
 
 - **Banker's rounding sneaks in** (`round(12.5) == 12`). Caught by
