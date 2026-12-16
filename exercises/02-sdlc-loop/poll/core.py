@@ -43,3 +43,38 @@ def tally(poll: Poll) -> list[tuple[str, int]]:
 
 def total_votes(poll: Poll) -> int:
     return sum(poll["votes"].values())
+
+
+class OptionResult(TypedDict):
+    option: str
+    votes: int
+    percent: int
+    leader: bool
+
+
+def results(poll: Poll) -> list[OptionResult]:
+    """Each option's votes and whole-number share of the total, rounded half up.
+
+    Each share is rounded on its own, so the shares may add up to 99 or 101.
+    A poll with no votes gives every option 0% and no leader. Every option tied for the
+    most votes is a leader. Highest votes first; equal counts keep creation order.
+    """
+    total = total_votes(poll)
+    most = max(poll["votes"].values(), default=0)
+    by_votes = sorted(tally(poll), key=lambda item: item[1], reverse=True)
+    return [
+        {
+            "option": option,
+            "votes": votes,
+            "percent": _percent(votes, total),
+            "leader": most > 0 and votes == most,
+        }
+        for option, votes in by_votes
+    ]
+
+
+def _percent(votes: int, total: int) -> int:
+    """votes / total as a whole percentage, rounded half up, using integers to avoid float error."""
+    if total == 0:
+        return 0
+    return (votes * 200 + total) // (2 * total)
