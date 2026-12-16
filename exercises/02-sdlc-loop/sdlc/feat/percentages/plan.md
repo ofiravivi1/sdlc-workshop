@@ -1,0 +1,94 @@
+# Plan: Percentages and a winner
+
+Spec: [spec.md](spec.md)
+
+## Approach
+
+The rules (percentages, rounding, leaders, order) live in `poll/core.py` as one new pure
+function, following `CLAUDE.md`: no Streamlit, no I/O, inputs never mutated.
+
+```python
+class OptionResult(TypedDict):
+    option: str
+    votes: int
+    percent: int
+    leader: bool
+
+def results(poll: Poll) -> list[OptionResult]: ...
+```
+
+- Percent uses integer arithmetic for round-half-up, avoiding floats and Python's banker's
+  `round()`: `(votes * 200 + total) // (2 * total)`, and `0` when `total == 0`.
+  Checks: 1/8 → 13, 3/8 → 38, 1/3 → 33, 1/4 → 25.
+- Leader: `votes == max_votes and max_votes > 0`.
+- Order: `sorted(..., key=lambda r: -r["votes"])` on the creation-order list. Python's sort
+  is stable, so equal counts keep creation order.
+
+`app.py` stays thin: it calls `results(poll)` and renders one `st.text` line per result,
+`f"{r['option']}: {r['votes']} votes · {r['percent']}%"` plus `" 🏆"` for leaders, placed
+between the vote form and the existing bar chart. `st.text` (not `st.markdown`) so option
+names containing `*`, `_` or `#` are shown as typed. The bar chart, caption, `store.py` and
+the existing `tally()` / `total_votes()` are not touched.
+
+## Tasks
+
+### Task 1: Percentages per option
+
+- Acceptance criteria: spec #1, #2, #3, #8, and the 0% half of #4. `results()` returns one
+  entry per option (creation order for now) with `option`, `votes` and `percent`.
+- Test that proves it (`tests/test_core.py`):
+  - `test_results_percent_is_share_of_total` (1 and 3 → 25, 75)
+  - `test_results_percent_rounds_half_up` (1 of 8 → 13)
+  - `test_results_percent_is_not_forced_to_100` (1/1/1 → 33/33/33; 3/3/2 → 38/38/25)
+  - `test_results_with_zero_votes_are_all_zero_percent`
+  - `test_results_leaves_the_poll_unchanged`
+- Files: `poll/core.py`, `tests/test_core.py`
+
+### Task 2: Mark the leaders
+
+- Acceptance criteria: spec #4 (no leader at zero votes), #5, #6. Each result has `leader`.
+- Test that proves it (`tests/test_core.py`):
+  - `test_results_have_no_leader_with_zero_votes`
+  - `test_results_mark_the_single_leader`
+  - `test_results_mark_every_option_tied_for_the_lead`
+- Files: `poll/core.py`, `tests/test_core.py`
+
+### Task 3: Order by votes
+
+- Acceptance criteria: spec #7. Highest votes first; equal counts keep creation order.
+- Test that proves it (`tests/test_core.py`):
+  - `test_results_are_ordered_by_votes_highest_first`
+  - `test_results_with_equal_votes_keep_creation_order`
+- Files: `poll/core.py`, `tests/test_core.py`
+
+### Task 4: Show the results list in the app
+
+- Acceptance criteria: spec #9. After votes, one line per option in results order above the
+  bar chart, `🏆` on leaders; chart and `N votes so far` caption still present.
+- Test that proves it (`tests/test_app.py`): extend the smoke test (wiring only) to vote,
+  then assert the `st.text` lines, e.g. `"Sushi: 1 votes · 100% 🏆"` then
+  `"Pizza: 0 votes · 0%"`, and that the caption is still there.
+- Files: `app.py`, `tests/test_app.py`
+
+## Risks
+
+- **Banker's rounding sneaks in** (`round(12.5) == 12`). Caught by
+  `test_results_percent_rounds_half_up`.
+- **Float error** in `votes / total * 100` near .5. Avoided by integer arithmetic.
+- **Divide by zero** on a new poll. Caught by the zero-votes tests.
+- **Logic leaking into `app.py`** (sorting or leader logic in the view). Caught in
+  `/sdlc:review` against `CLAUDE.md`.
+- **Streamlit `AppTest` element lookup** for `st.text` may differ from expectations.
+  We'd see it as a failing smoke test in Task 4, not as a silent pass.
+
+## SDLC command coverage
+
+- [x] /sdlc:spec: approved 2026-12-16 after 6 questions
+- [x] /sdlc:plan: 4 tasks
+- [ ] /sdlc:build
+- [ ] /sdlc:test
+- [ ] /sdlc:review
+- [ ] /sdlc:code-simplify
+
+## Test evidence
+
