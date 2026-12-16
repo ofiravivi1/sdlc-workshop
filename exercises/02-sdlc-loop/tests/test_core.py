@@ -133,3 +133,15 @@ def test_results_mark_the_single_leader():
 
 def test_results_mark_every_option_tied_for_the_lead():
     assert leaders(poll_with_votes([2, 1, 2])) == {"A", "C"}
+
+
+def order(poll):
+    return [result["option"] for result in results(poll)]
+
+
+def test_results_are_ordered_by_votes_highest_first():
+    assert order(poll_with_votes([1, 3, 2])) == ["B", "C", "A"]
+
+
+def test_results_with_equal_votes_keep_creation_order():
+    assert order(poll_with_votes([1, 2, 1, 2])) == ["B", "D", "A", "C"]
